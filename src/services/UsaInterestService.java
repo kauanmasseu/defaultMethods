@@ -2,7 +2,7 @@ package services;
 
 import java.security.InvalidParameterException;
 
-public class UsaInterestService {
+public class UsaInterestService implements InterestService {
 
     private Double interestRate;
 
@@ -10,14 +10,8 @@ public class UsaInterestService {
         this.interestRate = interestRate;
     }
 
+    @Override
     public Double getInterestRate() {
         return interestRate;
-    }
-
-    public Double payment(double amount, int months) {
-        if(months < 1) {
-            throw new InvalidParameterException("Months must be greater than zero");
-        }
-        return amount * Math.pow(1 + interestRate / 100, months);
     }
 }
